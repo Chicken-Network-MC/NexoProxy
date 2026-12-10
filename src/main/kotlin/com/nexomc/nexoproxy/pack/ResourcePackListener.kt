@@ -223,6 +223,7 @@ class ResourcePackListener(val plugin: NexoProxy) {
         if (player.currentServer.getOrNull()?.serverInfo?.name != serverName) return
 
         val tracked = NexoPackHelpers.packHashTracker[player.uniqueId] ?: return
+        if (tracked.values.none { it.server == serverName }) return
         tracked.values.filter { it.server != serverName }.forEach { stale ->
             player.removeResourcePacks(stale.packUuid)
             tracked.remove(stale.dedupHash)
